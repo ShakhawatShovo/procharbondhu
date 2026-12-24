@@ -7,11 +7,8 @@ const FONT = "'Hind Siliguri','Noto Sans Bengali',sans-serif";
 const EMO = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
 const SKEY = 'pb_state_v1', EKEY = 'pb_expenses_v1';
 
-let P = {
-  slogans: ['আপনার ভোট, আপনার অধিকার', 'উন্নয়ন হবে সবার জন্য', 'সততা ও নিষ্ঠায় জনসেবা', 'একসাথে গড়ি আমাদের ইউনিয়ন'],
-  symbols: [{n:'ফুটবল',e:'⚽'},{n:'তালা',e:'🔒'},{n:'মোরগ',e:'🐓'},{n:'টিউবওয়েল',e:'🚰'},{n:'আপেল',e:'🍎'},{n:'ঘুড়ি',e:'🪁'},{n:'সূর্যমুখী',e:'🌻'},{n:'হাতপাখা',e:'🪭'},{n:'আনারস',e:'🍍'}],
-  reminders: { poster: [], print: [], slip: [], expense: [], general: '' }
-};
+// অফলাইন/স্ট্যাটিক হোস্টিংয়ের জন্য ডিফল্ট প্রিসেট (server.js-এর /api/presets-এর সমান)
+let P = {"slogans":["আপনার ভোট, আপনার অধিকার","উন্নয়ন হবে সবার জন্য","সততা ও নিষ্ঠায় জনসেবা","স্বচ্ছতা, জবাবদিহিতা, উন্নয়ন","একসাথে গড়ি আমাদের ইউনিয়ন","আপনার পাশে, সবসময়","শান্তি, শৃঙ্খলা ও সুশাসন","সবার জন্য শিক্ষা, সবার জন্য স্বাস্থ্য"],"symbols":[{"n":"ফুটবল","e":"⚽"},{"n":"তালা","e":"🔒"},{"n":"মোরগ","e":"🐓"},{"n":"টিউবওয়েল","e":"🚰"},{"n":"আপেল","e":"🍎"},{"n":"ঘুড়ি","e":"🪁"},{"n":"সূর্যমুখী","e":"🌻"},{"n":"হাতপাখা","e":"🪭"},{"n":"আনারস","e":"🍍"}],"reminders":{"poster":["সামাজিক মাধ্যমে প্রচারের খরচও নির্বাচনী ব্যয়ের হিসাবে অন্তর্ভুক্ত করতে হবে।","প্রচার শুরুর আগে সামাজিক যোগাযোগমাধ্যমের অ্যাকাউন্ট আইডি ও ইমেইল রিটার্নিং অফিসারের কাছে জমা দিন।","রঙিন ডিজিটাল পোস্টার শুধু অনলাইনে ব্যবহারের জন্য; ছাপানোর জন্য \"প্রিন্ট\" ট্যাব ব্যবহার করুন।"],"print":["হ্যান্ডবিল/লিফলেট সর্বোচ্চ A4, ব্যানার সর্বোচ্চ ১০ ফুট × ৪ ফুট, ফেস্টুন সর্বোচ্চ ১৮ ইঞ্চি × ২৪ ইঞ্চি।","ছাপানো সামগ্রী শুধু সাদা-কালো হতে হবে; এখানে স্বয়ংক্রিয়ভাবে সাদা-কালো করা হয়।","রাজনৈতিক দলের নাম, দলীয় স্লোগান বা দলীয় নেতার ছবি/নাম ব্যবহার করবেন না।","প্রিন্টিং প্রেসের নাম, ঠিকানা ও ছাপার তারিখ অবশ্যই উল্লেখ করুন।","পরিবেশবান্ধব উপকরণ ব্যবহার করুন; পিভিসি, পলিথিন বা রেক্সিন এড়িয়ে চলুন।","এই পর্দার ছবি প্রুফ হিসেবে ব্যবহার করুন; বড় ব্যানার/ফেস্টুন প্রেসে প্রকৃত মাপে ছাপাতে হবে।"],"slip":["ভোটকেন্দ্র/ভোটের দিনের স্লিপে প্রচারমূলক লেখা বা প্রতীক ব্যবহার না করাই নিরাপদ; ডিফল্টে তা বন্ধ আছে।","প্রতিটি লাইনের ফরম্যাট: নাম, ভোটার নং, কেন্দ্র, বুথ।"],"expense":["প্রেসে ছাপা, সামাজিক মাধ্যমে বুস্ট, ক্যাম্প ও মাইকের সব খরচ লিখে রাখুন।","মাইক/লাউডস্পিকার ব্যবহার দুপুর ১২টা থেকে সূর্যাস্ত পর্যন্ত — সময়সীমা নির্বাচন কমিশনের সর্বশেষ নির্দেশনার সঙ্গে মিলিয়ে নিন।","এই হিসাব আপনার ব্রাউজারেই (localStorage) থাকে; নিয়মিত CSV ডাউনলোড করে রাখুন।"],"general":"এই টুলের তথ্য সহায়ক মাত্র। আচরণবিধির সর্বশেষ নির্দেশনা নির্বাচন কমিশন ও রিটার্নিং অফিসারের কাছ থেকে নিশ্চিত হয়ে নিন।"}};
 const THEMES = { green:['#0b6b3a','#27b06a'], red:['#8e1b1b','#e05555'], blue:['#12306b','#3b7ee0'], saffron:['#a8480a','#f5a623'] };
 const S = { tab: 'info', photo: null, symImg: null };
 const FIELDS = ['name','pos','posCustom','union','greet','slogan','sloganCustom','credit','creditText','nameColor','nameSize','theme','bg','circle','zoom','px','py','sym','pType','press','pressAddr','pressDate','slipText','slipPromo','slipBW'];
@@ -116,7 +113,7 @@ function pill(c, text, cx, cy, size, fill, stroke, color) {
   c.font = `600 ${size}px ${FONT}`;
   const tw = c.measureText(text).width, w = tw + size * 1.6, h = size * 1.7;
   rr(c, cx - w / 2, cy - h / 2, w, h, h / 2);
-  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (fill) { if (fill === '#ffd54a') { const g = c.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); g.addColorStop(0, '#fff0a8'); g.addColorStop(0.5, '#ffd54a'); g.addColorStop(1, '#e0a100'); c.fillStyle = g; } else c.fillStyle = fill; c.fill(); }
   if (stroke) { c.lineWidth = Math.max(2, size * 0.08); c.strokeStyle = stroke; c.stroke(); }
   c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, cx, cy + size * 0.04);
 }
@@ -189,6 +186,7 @@ function scene(c, W, H, kind, print, style) {
   if (print) { g.addColorStop(0, 'rgba(0,0,0,.10)'); g.addColorStop(1, 'rgba(0,0,0,0)'); }
   else { g.addColorStop(0, 'rgba(255,238,160,.95)'); g.addColorStop(0.25, 'rgba(255,200,80,.5)'); g.addColorStop(1, 'rgba(255,200,80,0)'); }
   c.fillStyle = g; c.fillRect(0, 0, W, h0 + H * 0.02);
+  if (!print) { const sg = c.createRadialGradient(sx, sy, 0, sx, sy, u * 0.1); sg.addColorStop(0, '#fffbe0'); sg.addColorStop(0.6, '#ffe27a'); sg.addColorStop(1, 'rgba(255,200,80,0)'); c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, u * 0.1, 0, 7); c.fill(); }
   c.strokeStyle = wl(0.13); c.lineWidth = u * 0.01;
   for (let i = 0; i <= 18; i++) { const a = Math.PI + i * Math.PI / 18; c.beginPath(); c.moveTo(sx + Math.cos(a) * u * 0.2, sy + Math.sin(a) * u * 0.2); c.lineTo(sx + Math.cos(a) * W * 1.4, sy + Math.sin(a) * W * 1.4); c.stroke(); }
   if (f.pat) { const st = u * 0.12; c.strokeStyle = wl(f.pat === 2 ? 0.2 : 0.1); c.lineWidth = Math.max(1.5, u * 0.003); for (let r = 0; r * st < h0 + st; r++) for (let x = (r % 2 ? st / 2 : 0); x < W + st; x += st) { star8(c, x, r * st + st / 2, st * 0.48); c.stroke(); } }
@@ -220,17 +218,25 @@ function scene(c, W, H, kind, print, style) {
     for (let k = 1; k < 7; k++) { const y = h0 + (H - h0) * Math.pow(k / 7, 1.7); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     c.restore();
   }
+  if (!print && !f.river) {
+    const r2 = rng(11); c.save(); c.beginPath(); c.rect(0, h0, W, H - h0); c.clip(); c.lineCap = 'round';
+    for (let i = 0; i < 90; i++) { const x = r2() * W, t = Math.pow(r2(), 0.7), y = h0 + (H - h0) * (0.15 + 0.85 * t), sz = u * (0.02 + 0.07 * t); c.strokeStyle = i % 2 ? '#c8f07a' : '#0f6a35'; c.lineWidth = Math.max(2, sz * 0.07); for (let b = -1; b <= 1; b++) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + b * sz * 0.25, y - sz * 0.6, x + b * sz * 0.5, y - sz); c.stroke(); } }
+    c.restore();
+  }
   c.restore();
 }
 function panel(c, W, H, kind, print, hasS) {
   const U = Math.min(W, H);
-  c.save(); c.fillStyle = print ? (kind === 'banner' ? 'rgba(255,255,255,.62)' : 'rgba(255,255,255,.76)') : 'rgba(6,30,18,.5)';
-  c.strokeStyle = print ? '#000' : 'rgba(255,213,74,.85)'; c.lineWidth = U * 0.004;
+  const gl = c.createLinearGradient(0, H * 0.5, 0, H * 0.92); gl.addColorStop(0, 'rgba(14,78,46,.66)'); gl.addColorStop(1, 'rgba(4,26,15,.62)');
+  const gs = c.createLinearGradient(0, 0, W, 0); gs.addColorStop(0, '#ffe8a0'); gs.addColorStop(0.5, '#d9a400'); gs.addColorStop(1, '#ffe8a0');
+  c.save(); c.fillStyle = print ? (kind === 'banner' ? 'rgba(255,255,255,.62)' : 'rgba(255,255,255,.76)') : gl;
+  c.strokeStyle = print ? '#000' : gs; c.lineWidth = U * (print ? 0.004 : 0.005);
   if (kind === 'banner') { const pr = H * 0.31, pcx = pr + H * 0.1, sr = H * 0.26, scx = W - sr - H * 0.08, x0 = pcx + pr + H * 0.04, x1 = scx - sr - H * 0.03; rr(c, x0, H * 0.05, x1 - x0, H * 0.86, H * 0.04); }
   else rr(c, W * 0.05, H * (print ? 0.545 : 0.55), W * 0.9, H * (print ? 0.29 : 0.232), W * 0.04);
   c.fill(); c.stroke();
+  if (!print && kind === 'poster') { c.save(); c.lineWidth = U * 0.0018; c.strokeStyle = 'rgba(255,224,130,.4)'; rr(c, W * 0.062, H * 0.55 + W * 0.012, W * 0.876, H * 0.232 - W * 0.024, W * 0.03); c.stroke(); star8(c, W / 2, H * 0.55, W * 0.026); c.fillStyle = '#ffd54a'; c.fill(); c.beginPath(); c.arc(W / 2, H * 0.55, W * 0.01, 0, 7); c.fillStyle = '#0c4a2a'; c.fill(); c.restore(); }
   if (!print && kind === 'poster' && hasS) { rr(c, W * 0.045, H * 0.79, W * 0.58, H * 0.108, W * 0.035); c.fill(); c.stroke(); }
-  if (print) { c.fillStyle = 'rgba(255,255,255,.93)'; c.fillRect(0, H * (kind === 'banner' ? 0.915 : 0.958), W, H); }
+  if (print) { c.fillStyle = 'rgba(255,255,255,.93)'; c.fillRect(0, H * (kind === 'banner' ? 0.915 : 0.935), W, H); }
   c.restore();
 }
 function border(c, W, H, print) {
@@ -242,6 +248,7 @@ function border(c, W, H, print) {
   for (let x = m2 + st * 1.5; x < W - m2 - st; x += st) { dia(x, mid); dia(x, H - mid); }
   for (let y = m2 + st * 1.5; y < H - m2 - st; y += st) { dia(mid, y); dia(W - mid, y); }
   [[m2, m2], [W - m2, m2], [m2, H - m2], [W - m2, H - m2]].forEach(p => { star8(c, p[0], p[1], U * 0.03); c.fill(); c.beginPath(); c.arc(p[0], p[1], U * 0.011, 0, 7); c.fillStyle = print ? '#fff' : '#0c4a2a'; c.fill(); c.fillStyle = col; });
+  if (print) { c.beginPath(); c.arc(W / 2, m, U * 0.03, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = U * 0.005; c.stroke(); star8(c, W / 2, m, U * 0.022); c.fillStyle = '#000'; c.fill(); }
   c.restore();
 }
 function ring(c, cx, cy, rx, ry, u, circle, print) {
@@ -254,6 +261,24 @@ function ring(c, cx, cy, rx, ry, u, circle, print) {
   c.restore();
 }
 
+/* ---------- extra polish: bunting, sparkles, clouds ---------- */
+function rng(seed) { let q = seed; return () => (q = (q * 16807) % 2147483647) / 2147483647; }
+function sparkle(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.closePath(); c.fill(); }
+function cloud(c, x, y, s) { c.beginPath(); [[0, 0, 1], [1, 0.15, 0.8], [-1, 0.2, 0.75], [0.5, -0.35, 0.7], [-0.5, -0.25, 0.6]].forEach(a => { const r = a[2] * s * 0.5; c.moveTo(x + a[0] * s + r, y + a[1] * s); c.arc(x + a[0] * s, y + a[1] * s, r, 0, 7); }); c.fill(); }
+function decor(c, W, H, kind, print) {
+  if (print || kind !== 'poster') return;
+  const r = rng(7);
+  c.save(); c.fillStyle = 'rgba(255,255,255,.10)'; cloud(c, W * 0.2, H * 0.2, W * 0.09); cloud(c, W * 0.82, H * 0.27, W * 0.075); cloud(c, W * 0.12, H * 0.42, W * 0.06);
+  for (let i = 0; i < 70; i++) { const x = r() * W, y = r() * H * 0.56, sz = W * (0.004 + r() * 0.008); c.fillStyle = i % 3 ? 'rgba(255,255,255,.55)' : 'rgba(255,224,130,.85)'; sparkle(c, x, y, sz); }
+  const cols = ['#ffd54a', '#ffffff', '#ff7b5c', '#7fe0a5'], y0 = H * 0.036, sag = H * 0.02;
+  [[0.05, 0.3], [0.7, 0.95]].forEach(sp => {
+    const xa = W * sp[0], xb = W * sp[1];
+    c.strokeStyle = 'rgba(255,224,130,.9)'; c.lineWidth = W * 0.003; c.beginPath();
+    for (let i = 0; i <= 40; i++) { const t = i / 40, x = xa + t * (xb - xa), y = y0 + Math.sin(t * Math.PI) * sag; if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke();
+    for (let i = 1; i < 7; i++) { const t = i / 7, x = xa + t * (xb - xa), y = y0 + Math.sin(t * Math.PI) * sag, w = W * 0.018, h = H * 0.026; c.fillStyle = cols[i % 4]; c.beginPath(); c.moveTo(x - w, y); c.lineTo(x + w, y); c.lineTo(x, y + h); c.closePath(); c.fill(); }
+  });
+  c.restore();
+}
 function info() {
   const pos = v('pos') === 'custom' ? v('posCustom') : v('pos');
   const slogan = v('slogan') === 'custom' ? v('sloganCustom') : v('slogan');
@@ -269,6 +294,7 @@ function render() {
   if (print) { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); }
   else { const t = THEMES[v('theme')] || THEMES.green, g = c.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, t[0]); g.addColorStop(1, t[1]); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   scene(c, W, H, kind, print, v('bg'));
+  decor(c, W, H, kind, print);
   panel(c, W, H, kind, print, !!I.slogan);
   border(c, W, H, print);
   const press = v('press') || 'মুদ্রণালয়ের নাম', addr = v('pressAddr') || 'ঠিকানা';
@@ -283,21 +309,21 @@ function render() {
     const ns = fit(c, I.name, 700, +v('nameSize') / 90 * H * 0.17, tw); c.fillStyle = '#000'; c.fillText(I.name, tx, H * 0.34);
     pill(c, I.pos, tx, H * 0.53, fit(c, I.pos, 600, H * 0.07, tw * 0.9), null, '#000', '#000');
     c.fillStyle = '#000'; c.font = `500 ${fit(c, I.union, 500, H * 0.065, tw)}px ${FONT}`; c.fillText(I.union, tx, H * 0.67);
-    c.font = `600 ${fit(c, I.slogan, 600, H * 0.075, tw)}px ${FONT}`; c.fillText(I.slogan, tx, H * 0.79);
-    if (I.credit) { c.font = `500 ${fit(c, I.credit, 500, H * 0.045, tw)}px ${FONT}`; c.fillText(I.credit, tx, H * 0.89); }
+    c.font = `600 ${fit(c, I.slogan, 600, H * 0.075, tw)}px ${FONT}`; c.fillText(I.slogan, tx, H * 0.775);
+    if (I.credit) { c.font = `500 ${fit(c, I.credit, 500, H * 0.045, tw)}px ${FONT}`; c.fillText(I.credit, tx, H * 0.872); }
     drawSym(c, scx, H * 0.46, sr, '#000', H * 0.012);
     c.font = `600 ${H * 0.045}px ${FONT}`; c.fillStyle = '#000'; c.fillText('প্রতীক: ' + symLabel(), scx, H * 0.46 + sr + H * 0.07);
-    c.font = `${fit(c, footer, 400, H * 0.035, W * 0.9)}px ${FONT}`; c.fillText(footer, W / 2, H * 0.95);
+    c.font = `${fit(c, footer, 400, H * 0.035, W * 0.9)}px ${FONT}`; c.fillText(footer, W / 2, H * 0.937);
   } else {
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    if (I.greet) { c.fillStyle = ink; c.font = `600 ${fit(c, I.greet, 600, W * 0.045, W * 0.86)}px ${FONT}`; c.fillText(I.greet, W / 2, H * 0.055); }
+    if (I.greet) { c.fillStyle = ink; c.font = `600 ${fit(c, I.greet, 600, W * 0.045, print ? W * 0.86 : W * 0.38)}px ${FONT}`; c.fillText(I.greet, W / 2, H * 0.055); }
     const pw = W * 0.46, ph = I.circle ? pw : pw * 1.2;
     ring(c, W / 2, H * 0.305, pw / 2, ph / 2, W, I.circle, print);
     photoBox(c, W / 2, H * 0.305, pw, ph, I.circle, ink, W * 0.01);
     const nameSize = +v('nameSize') / 90 * W * 0.085;
     c.fillStyle = nameCol; c.textAlign = 'center';
     if (!print) { c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = W * 0.01; c.shadowOffsetY = W * 0.004; }
-    c.font = `700 ${fit(c, I.name, 700, nameSize, W * 0.9)}px ${FONT}`; c.fillText(I.name, W / 2, H * 0.60);
+    c.font = `700 ${fit(c, I.name, 700, nameSize, W * 0.9)}px ${FONT}`; if (!print) { c.lineJoin = 'round'; c.lineWidth = W * 0.009; c.strokeStyle = 'rgba(8,40,22,.8)'; c.strokeText(I.name, W / 2, H * 0.60); } c.fillText(I.name, W / 2, H * 0.60);
     c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
     pill(c, I.pos, W / 2, H * 0.665, fit(c, I.pos, 600, W * 0.042, W * 0.78), print ? null : '#ffd54a', print ? '#000' : null, print ? '#000' : '#14301f');
     c.fillStyle = ink; c.textAlign = 'center'; c.font = `500 ${fit(c, I.union, 500, W * 0.042, W * 0.9)}px ${FONT}`; c.fillText(I.union, W / 2, H * (print ? 0.725 : 0.716));
@@ -315,12 +341,13 @@ function render() {
       c.save(); c.shadowColor = 'rgba(255,226,120,.95)'; c.shadowBlur = W * 0.05; c.fillStyle = '#ffd54a'; c.beginPath();
       for (let k = 0; k < 48; k++) { const a2 = k * Math.PI / 24, q = k % 2 ? sr * 1.12 : sr * 1.25; c.lineTo(scx + Math.cos(a2) * q, scy + Math.sin(a2) * q); }
       c.closePath(); c.fill(); c.restore();
+      [[-1.25, -0.85, 1], [1.28, -0.75, 0.8], [-1.15, 0.8, 0.7]].forEach((q, k) => { c.fillStyle = k % 2 ? '#fff' : '#ffe9a3'; sparkle(c, scx + q[0] * sr, scy + q[1] * sr, W * 0.016 * q[2]); });
       c.beginPath(); c.arc(scx, scy, sr * 1.07, 0, 7); c.fillStyle = '#0c4a2a'; c.fill();
       drawSym(c, scx, scy, sr, '#ffd54a', W * 0.012);
       pill(c, cta, W * 0.335, H * 0.935, fit(c, cta, 600, W * 0.04, W * 0.5), '#ffd54a', null, '#3a2a00');
     }
     if (print && I.credit) { const fs = fit(c, I.credit, 500, W * 0.036, W * 0.5); c.font = `500 ${fs}px ${FONT}`; const cw = c.measureText(I.credit).width + W * 0.06, cy = H * 0.9 - W * 0.01; rr(c, W * 0.05, cy - W * 0.035, cw, W * 0.07, W * 0.035); c.fillStyle = print ? 'rgba(255,255,255,.95)' : 'rgba(0,0,0,.5)'; c.fill(); if (print) { c.strokeStyle = '#000'; c.lineWidth = W * 0.003; c.stroke(); } c.fillStyle = ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(I.credit, W * 0.08, cy + W * 0.003); }
-    if (print) { c.textAlign = 'center'; c.fillStyle = '#000'; c.font = `${fit(c, footer, 400, W * 0.024, W * 0.9)}px ${FONT}`; c.fillText(footer, W / 2, H * 0.972); }
+    if (print) { c.textAlign = 'center'; c.fillStyle = '#000'; c.font = `${fit(c, footer, 400, W * 0.024, W * 0.9)}px ${FONT}`; c.fillText(footer, W / 2, H * 0.953); }
   }
   if (print) bw(c, W, H);
 }
