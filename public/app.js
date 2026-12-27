@@ -8,10 +8,12 @@ const EMO = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"
 const SKEY = 'pb_state_v1', EKEY = 'pb_expenses_v1';
 
 // অফলাইন/স্ট্যাটিক হোস্টিংয়ের জন্য ডিফল্ট প্রিসেট (server.js-এর /api/presets-এর সমান)
-let P = {"slogans":["আপনার ভোট, আপনার অধিকার","উন্নয়ন হবে সবার জন্য","সততা ও নিষ্ঠায় জনসেবা","স্বচ্ছতা, জবাবদিহিতা, উন্নয়ন","একসাথে গড়ি আমাদের ইউনিয়ন","আপনার পাশে, সবসময়","শান্তি, শৃঙ্খলা ও সুশাসন","সবার জন্য শিক্ষা, সবার জন্য স্বাস্থ্য"],"symbols":[{"n":"ফুটবল","e":"⚽"},{"n":"তালা","e":"🔒"},{"n":"মোরগ","e":"🐓"},{"n":"টিউবওয়েল","e":"🚰"},{"n":"আপেল","e":"🍎"},{"n":"ঘুড়ি","e":"🪁"},{"n":"সূর্যমুখী","e":"🌻"},{"n":"হাতপাখা","e":"🪭"},{"n":"আনারস","e":"🍍"}],"reminders":{"poster":["সামাজিক মাধ্যমে প্রচারের খরচও নির্বাচনী ব্যয়ের হিসাবে অন্তর্ভুক্ত করতে হবে।","প্রচার শুরুর আগে সামাজিক যোগাযোগমাধ্যমের অ্যাকাউন্ট আইডি ও ইমেইল রিটার্নিং অফিসারের কাছে জমা দিন।","রঙিন ডিজিটাল পোস্টার শুধু অনলাইনে ব্যবহারের জন্য; ছাপানোর জন্য \"প্রিন্ট\" ট্যাব ব্যবহার করুন।"],"print":["হ্যান্ডবিল/লিফলেট সর্বোচ্চ A4, ব্যানার সর্বোচ্চ ১০ ফুট × ৪ ফুট, ফেস্টুন সর্বোচ্চ ১৮ ইঞ্চি × ২৪ ইঞ্চি।","ছাপানো সামগ্রী শুধু সাদা-কালো হতে হবে; এখানে স্বয়ংক্রিয়ভাবে সাদা-কালো করা হয়।","রাজনৈতিক দলের নাম, দলীয় স্লোগান বা দলীয় নেতার ছবি/নাম ব্যবহার করবেন না।","প্রিন্টিং প্রেসের নাম, ঠিকানা ও ছাপার তারিখ অবশ্যই উল্লেখ করুন।","পরিবেশবান্ধব উপকরণ ব্যবহার করুন; পিভিসি, পলিথিন বা রেক্সিন এড়িয়ে চলুন।","এই পর্দার ছবি প্রুফ হিসেবে ব্যবহার করুন; বড় ব্যানার/ফেস্টুন প্রেসে প্রকৃত মাপে ছাপাতে হবে।"],"slip":["ভোটকেন্দ্র/ভোটের দিনের স্লিপে প্রচারমূলক লেখা বা প্রতীক ব্যবহার না করাই নিরাপদ; ডিফল্টে তা বন্ধ আছে।","প্রতিটি লাইনের ফরম্যাট: নাম, ভোটার নং, কেন্দ্র, বুথ।"],"expense":["প্রেসে ছাপা, সামাজিক মাধ্যমে বুস্ট, ক্যাম্প ও মাইকের সব খরচ লিখে রাখুন।","মাইক/লাউডস্পিকার ব্যবহার দুপুর ১২টা থেকে সূর্যাস্ত পর্যন্ত — সময়সীমা নির্বাচন কমিশনের সর্বশেষ নির্দেশনার সঙ্গে মিলিয়ে নিন।","এই হিসাব আপনার ব্রাউজারেই (localStorage) থাকে; নিয়মিত CSV ডাউনলোড করে রাখুন।"],"general":"এই টুলের তথ্য সহায়ক মাত্র। আচরণবিধির সর্বশেষ নির্দেশনা নির্বাচন কমিশন ও রিটার্নিং অফিসারের কাছ থেকে নিশ্চিত হয়ে নিন।"}};
+let P = {"slogans":{"general":["আপনার ভোট, আপনার অধিকার","উন্নয়ন হবে সবার জন্য","সততা ও নিষ্ঠায় জনসেবা","স্বচ্ছতা, জবাবদিহিতা, উন্নয়ন","একসাথে গড়ি আমাদের ইউনিয়ন","আপনার পাশে, সবসময়","শান্তি, শৃঙ্খলা ও সুশাসন","সবার জন্য শিক্ষা, সবার জন্য স্বাস্থ্য","উন্নয়ন ও সেবার অঙ্গীকার, [প্রতীক] মার্কায় ভোট দিন এবার।","কথায় নয়, কাজে বিশ্বাস—[প্রতীক] মার্কার জয় অনিবার্য।","দুর্নীতিমুক্ত সমাজ গড়তে, [প্রতীক] মার্কায় সিল মারুন।","আপনার-আমার সবার আশা, [প্রতীক] মার্কায় ভালোবাসা।","সততা, ন্যায় ও অধিকার—[প্রতীক] মার্কায় ভোট দিন বারবার।","ঘরে ঘরে উন্নয়নের জোয়ার, [প্রতীক] মার্কায় ভোট দিন এবার।","আপনার একটি ভোটই বদলে দিতে পারে আমাদের এলাকার আগামী।","একটি সৎ সিদ্ধান্ত, একটি সুন্দর আগামী। [প্রতীক] মার্কায় আস্থা রাখুন।","সেবা, সততা ও আধুনিক এলাকার প্রত্যয়ে [প্রতীক] মার্কায় ভোট দিন!"],"chair":["জনতার চেয়ারম্যান কে? [প্রার্থীর নাম] ভাই—[প্রতীক] মার্কায় ভোট চাই।"],"member":["ওয়ার্ডের উন্নয়নে সাহসী মুখ, [প্রতীক] মার্কায় সবার সুখ।"],"women":["নারীর ক্ষমতায়ন ও সম্মান, [প্রতীক] মার্কায় আস্থা রাখুন প্রাণ।"]},"symbols":{"chair":[{"n":"কম্পিউটার","e":"💻"},{"n":"কলার ছড়ি","e":"🍌"},{"n":"ঘণ্টা","e":"🔔"},{"n":"ঘোড়া","e":"🐴"},{"n":"চিংড়ি","e":"🦐"},{"n":"জগ","e":""},{"n":"টেবিল","e":""},{"n":"টেবিল ঘড়ি","e":"⏰"},{"n":"টেলিফোন","e":"☎️"},{"n":"দালান","e":"🏢"},{"n":"দোতলা বাস","e":"🚌"},{"n":"পাগড়ি","e":"👳"},{"n":"বেবিট্যাক্সি","e":"🛺"},{"n":"ময়ূর","e":"🦚"},{"n":"মোবাইল ফোন","e":"📱"},{"n":"মোটরসাইকেল","e":"🏍️"},{"n":"মোড়া","e":""},{"n":"রেল-ইঞ্জিন","e":"🚂"},{"n":"সোফা","e":"🛋️"},{"n":"হাঁস","e":"🦆"}],"member":[{"n":"উট","e":"🐪"},{"n":"কাপ-পিরিচ","e":"☕"},{"n":"ঘুড়ি","e":"🪁"},{"n":"জাহাজ","e":"🚢"},{"n":"টিউবওয়েল","e":"🚰"},{"n":"টর্চলাইট","e":"🔦"},{"n":"ট্রাক্টর","e":"🚜"},{"n":"তালা","e":"🔒"},{"n":"ফুটবল","e":"⚽"},{"n":"বৈদ্যুতিক পাখা","e":"🌀"},{"n":"বৈদ্যুতিক বাল্ব","e":"💡"},{"n":"মোরগ","e":"🐓"}],"women":[{"n":"আলমিরা","e":""},{"n":"কলস","e":"🏺"},{"n":"ড্রেসিং টেবিল","e":""},{"n":"পালকি","e":""},{"n":"ফলের ঝুড়ি","e":"🧺"},{"n":"মাইক","e":"🎤"},{"n":"সেলাই মেশিন","e":"🧵"},{"n":"সূর্যমুখী ফুল","e":"🌻"},{"n":"হরিণ","e":"🦌"},{"n":"হেলিকপ্টার","e":"🚁"}]},"reminders":{"poster":["সামাজিক মাধ্যমে প্রচারের খরচও নির্বাচনী ব্যয়ের হিসাবে অন্তর্ভুক্ত করতে হবে।","প্রচার শুরুর আগে সামাজিক যোগাযোগমাধ্যমের অ্যাকাউন্ট আইডি ও ইমেইল রিটার্নিং অফিসারের কাছে জমা দিন।","রঙিন ডিজিটাল পোস্টার শুধু অনলাইনে ব্যবহারের জন্য; ছাপানোর জন্য \"প্রিন্ট\" ট্যাব ব্যবহার করুন।","প্রতীকের তালিকা নির্বাচন কমিশনের গেজেট অনুযায়ী বদলাতে পারে; রিটার্নিং অফিসারের চূড়ান্ত তালিকার সঙ্গে মিলিয়ে নিন। প্রতীকের ছবিগুলো আনুমানিক; সরকারি প্রতীকের ছবি থাকলে \"নিজের প্রতীক আপলোড\" করুন।"],"print":["হ্যান্ডবিল/লিফলেট সর্বোচ্চ A4, ব্যানার সর্বোচ্চ ১০ ফুট × ৪ ফুট, ফেস্টুন সর্বোচ্চ ১৮ ইঞ্চি × ২৪ ইঞ্চি।","ছাপানো সামগ্রী শুধু সাদা-কালো হতে হবে; এখানে স্বয়ংক্রিয়ভাবে সাদা-কালো করা হয়।","রাজনৈতিক দলের নাম, দলীয় স্লোগান বা দলীয় নেতার ছবি/নাম ব্যবহার করবেন না।","প্রিন্টিং প্রেসের নাম, ঠিকানা ও ছাপার তারিখ অবশ্যই উল্লেখ করুন।","পরিবেশবান্ধব উপকরণ ব্যবহার করুন; পিভিসি, পলিথিন বা রেক্সিন এড়িয়ে চলুন।","এই পর্দার ছবি প্রুফ হিসেবে ব্যবহার করুন; বড় ব্যানার/ফেস্টুন প্রেসে প্রকৃত মাপে ছাপাতে হবে।"],"slip":["ভোটকেন্দ্র/ভোটের দিনের স্লিপে প্রচারমূলক লেখা বা প্রতীক ব্যবহার না করাই নিরাপদ; ডিফল্টে তা বন্ধ আছে।","প্রতিটি লাইনের ফরম্যাট: নাম, ভোটার নং, কেন্দ্র, বুথ।"],"expense":["প্রেসে ছাপা, সামাজিক মাধ্যমে বুস্ট, ক্যাম্প ও মাইকের সব খরচ লিখে রাখুন।","মাইক/লাউডস্পিকার ব্যবহার দুপুর ১২টা থেকে সূর্যাস্ত পর্যন্ত — সময়সীমা নির্বাচন কমিশনের সর্বশেষ নির্দেশনার সঙ্গে মিলিয়ে নিন।","এই হিসাব আপনার ব্রাউজারেই (localStorage) থাকে; নিয়মিত CSV ডাউনলোড করে রাখুন।"],"general":"এই টুলের তথ্য সহায়ক মাত্র। আচরণবিধির সর্বশেষ নির্দেশনা নির্বাচন কমিশন ও রিটার্নিং অফিসারের কাছ থেকে নিশ্চিত হয়ে নিন।"}};
 const THEMES = { green:['#0b6b3a','#27b06a'], red:['#8e1b1b','#e05555'], blue:['#12306b','#3b7ee0'], saffron:['#a8480a','#f5a623'] };
 const S = { tab: 'info', photo: null, symImg: null };
-const FIELDS = ['name','pos','posCustom','union','greet','slogan','sloganCustom','credit','creditText','nameColor','nameSize','theme','bg','circle','zoom','px','py','sym','pType','press','pressAddr','pressDate','slipText','slipPromo','slipBW'];
+const FIELDS = ['name','pos','posCustom','union','greet','slogan','sloganCustom','credit','creditText','nameColor','nameSize','theme','bg','circle','zoom','px','py','sym','pType','press','pressAddr','pressDate','slipText','slipPromo','slipBW','layout','promises','elecDate'];
+const DEFAULT_PROMISES = 'ভাঙা রাস্তাঘাট ও ড্রেনেজ ব্যবস্থার দ্রুত সংস্কার\nসুপেয় পানি, আলো ও পরিচ্ছন্ন পরিবেশ নিশ্চিতকরণ\nনাগরিক সেবায় স্বচ্ছতা ও হয়রানিমুক্ত সনদ\nযুবসমাজ, বয়স্ক ও নারীদের জন্য কল্যাণমূলক উদ্যোগ';
+const CAPS = ['আপনার সমর্থনই আমার শক্তি। এলাকার উন্নয়ন ও ন্যায্য অধিকারের লড়াইয়ে [প্রতীক] মার্কায় ভোট ও দোয়া চাই।', 'একটি সৎ সিদ্ধান্ত, একটি সুন্দর আগামী। [প্রতীক] মার্কায় আস্থা রাখুন।'];
 const DEMO_SLIPS = 'মোঃ রহিম উদ্দিন, ০১২৩৪৫, সদর সরকারি প্রাথমিক বিদ্যালয়, বুথ ১\nফাতেমা বেগম, ০১২৩৪৬, সদর সরকারি প্রাথমিক বিদ্যালয়, বুথ ২\nআবুল কালাম, ০১২৩৪৭, পূর্বপাড়া উচ্চ বিদ্যালয়, বুথ ১\nসালমা খাতুন, ০১২৩৪৮, পূর্বপাড়া উচ্চ বিদ্যালয়, বুথ ৩';
 const DEMO_EXP = [
   {date:'2026-12-01',cat:'প্রেস/মুদ্রণ',desc:'হ্যান্ডবিল ৫,০০০ কপি',amt:6500},
@@ -32,16 +34,27 @@ function load() {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(SKEY)); } catch (e) {}
   if (o) FIELDS.forEach(id => { if (id in o) { const e = $('#' + id); if (e.type === 'checkbox') e.checked = o[id]; else e.value = o[id]; } });
+  fillSlogans(); fillGallery(); S.pk = POSKEY();
+  if (o) ['slogan', 'sym'].forEach(id => { if (id in o) $('#' + id).value = o[id]; });
+  if (!v('promises')) $('#promises').value = DEFAULT_PROMISES;
   if (!v('slipText')) $('#slipText').value = DEMO_SLIPS;
   if (!v('pressDate')) $('#pressDate').value = new Date().toISOString().slice(0, 10);
 }
 
 /* ---------- presets ---------- */
+function POSKEY() { const p = v('pos'); return p.indexOf('চেয়ারম্যান') >= 0 ? 'chair' : p.indexOf('মেম্বার') >= 0 ? 'member' : p.indexOf('সংরক্ষিত') >= 0 ? 'women' : 'all'; }
+function symList() { const k = POSKEY(), Y = P.symbols; return k === 'all' ? [].concat(Y.chair, Y.member, Y.women) : (Y[k] || []); }
+function fillSlogans() {
+  const sel = $('#slogan'), cur = sel.value, k = POSKEY(), sl = P.slogans, list = (sl.general || []).concat(k === 'all' ? [] : (sl[k] || []));
+  sel.innerHTML = list.map(t => `<option>${esc(t)}</option>`).join('') + '<option value="custom">নিজের স্লোগান লিখুন</option><option value="">— স্লোগান ছাড়া —</option>';
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+function fillGallery() {
+  const L = symList(); if (v('sym') !== 'custom' && +v('sym') >= L.length) $('#sym').value = '0';
+  $('#gallery').innerHTML = L.map((s, i) => `<button type="button" data-i="${i}"><span>${s.e || '🏷️'}</span>${esc(s.n)}</button>`).join('');
+}
 function fillPresets() {
-  const sel = $('#slogan'), cur = sel.value;
-  sel.innerHTML = P.slogans.map(s => `<option>${esc(s)}</option>`).join('') + '<option value="custom">নিজের স্লোগান লিখুন</option><option value="">— স্লোগান ছাড়া —</option>';
-  if (cur) sel.value = cur;
-  $('#gallery').innerHTML = P.symbols.map((s, i) => `<button type="button" data-i="${i}"><span>${s.e}</span>${esc(s.n)}</button>`).join('');
+  fillSlogans(); fillGallery();
   const R = P.reminders || {};
   const li = a => (a || []).map(t => `<li>${esc(t)}</li>`).join('');
   $('#rem-poster').innerHTML = li(R.poster);
@@ -51,6 +64,7 @@ function fillPresets() {
   $('#generalNote').textContent = R.general || '';
 }
 function syncUI() {
+  $('#proFields').classList.toggle('hide', v('layout') !== 'pro');
   $('#posCustomWrap').classList.toggle('hide', v('pos') !== 'custom');
   $('#sloganCustomWrap').classList.toggle('hide', v('slogan') !== 'custom');
   $$('#gallery button').forEach(b => b.classList.toggle('on', b.dataset.i === v('sym')));
@@ -96,15 +110,17 @@ function photoBox(c, cx, cy, w, h, circle, ink, lw) {
   c.restore();
   path(); c.lineWidth = lw; c.strokeStyle = ink; c.stroke();
 }
-function symLabel() { const i = v('sym'); return i === 'custom' ? 'নিজস্ব প্রতীক' : (P.symbols[+i] || {n: ''}).n; }
+function symLabel() { const i = v('sym'); return i === 'custom' ? 'নিজস্ব প্রতীক' : (symList()[+i] || {n: ''}).n; }
 function drawSym(c, cx, cy, r, ink, lw) {
   c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.clip();
   if (v('sym') === 'custom' && S.symImg) {
     const im = S.symImg, sc = Math.max(2 * r / im.width, 2 * r / im.height);
     c.drawImage(im, cx - im.width * sc / 2, cy - im.height * sc / 2, im.width * sc, im.height * sc);
   } else {
-    const s = P.symbols[+v('sym')] || P.symbols[0];
-    c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${r * 1.15}px ${EMO}`; c.fillText(s.e, cx, cy + r * 0.06);
+    const s = symList()[+v('sym')] || { e: '⚽', n: '' };
+    c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    if (s.e) { c.font = `${r * 1.15}px ${EMO}`; c.fillText(s.e, cx, cy + r * 0.06); }
+    else { const ws = s.n.split(' '); let fs = r * (ws.length > 1 ? 0.42 : 0.5); c.font = `700 ${fs}px ${FONT}`; while (Math.max.apply(null, ws.map(w => c.measureText(w).width)) > r * 1.5 && fs > 8) { fs -= 2; c.font = `700 ${fs}px ${FONT}`; } ws.forEach((w, k) => c.fillText(w, cx, cy + (k - (ws.length - 1) / 2) * fs * 1.25)); }
   }
   c.restore();
   c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.lineWidth = lw; c.strokeStyle = ink; c.stroke();
@@ -279,9 +295,71 @@ function decor(c, W, H, kind, print) {
   });
   c.restore();
 }
+function subst(t) { return String(t || '').replace(/\[প্রতীক\]/g, symLabel()).replace(/\[প্রার্থীর নাম\]/g, v('name') || 'প্রার্থীর নাম'); }
+function updateCaption() { const e = $('#capText'); if (e) e.value = subst(CAPS[+v('capSel') || 0]); }
+function bnDate(d) { if (!d) return '__ / __ / ____'; try { return new Date(d + 'T00:00:00').toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } }
+function altLayout(c, W, H, print, I, lay, footer) {
+  const ink = print ? '#000' : '#fff', soft = print ? '#000' : '#ffe9a3', area = I.union || 'এলাকা', sName = symLabel();
+  const glass = (x, y, w, h, r) => { rr(c, x, y, w, h, r); c.fillStyle = print ? 'rgba(255,255,255,.84)' : 'rgba(8,48,28,.64)'; c.fill(); c.lineWidth = W * 0.004; c.strokeStyle = print ? '#000' : '#ffd54a'; c.stroke(); };
+  const line = (t, x, y, size, wt, col, maxW) => { c.font = `${wt} ${fit(c, t, wt, size, maxW || W * 0.84)}px ${FONT}`; c.fillStyle = col; c.textAlign = 'center'; c.fillText(t, x, y); };
+  const nameDraw = (y, size) => { c.textAlign = 'center'; c.fillStyle = print ? '#000' : v('nameColor'); c.font = `700 ${fit(c, I.name, 700, size, W * 0.86)}px ${FONT}`; if (!print) { c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = W * 0.01; c.shadowOffsetY = W * 0.004; c.lineJoin = 'round'; c.lineWidth = W * 0.009; c.strokeStyle = 'rgba(8,40,22,.8)'; c.strokeText(I.name, W / 2, y); } c.fillText(I.name, W / 2, y); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; };
+  const badge = (scx, scy, sr) => {
+    if (print) { drawSym(c, scx, scy, sr, '#000', W * 0.01); return; }
+    c.save(); c.shadowColor = 'rgba(255,226,120,.95)'; c.shadowBlur = W * 0.05; c.fillStyle = '#ffd54a'; c.beginPath();
+    for (let k = 0; k < 48; k++) { const a2 = k * Math.PI / 24, q = k % 2 ? sr * 1.12 : sr * 1.25; c.lineTo(scx + Math.cos(a2) * q, scy + Math.sin(a2) * q); }
+    c.closePath(); c.fill(); c.restore();
+    [[-1.25, -0.85, 1], [1.28, -0.75, 0.8], [-1.15, 0.8, 0.7]].forEach((q, k) => { c.fillStyle = k % 2 ? '#fff' : '#ffe9a3'; sparkle(c, scx + q[0] * sr, scy + q[1] * sr, W * 0.016 * q[2]); });
+    c.beginPath(); c.arc(scx, scy, sr * 1.07, 0, 7); c.fillStyle = '#0c4a2a'; c.fill(); drawSym(c, scx, scy, sr, '#ffd54a', W * 0.012);
+  };
+  c.textBaseline = 'middle'; c.textAlign = 'center';
+  const pw = W * 0.46, ph = I.circle ? pw : pw * 1.2;
+  if (lay === 'emo') {
+    if (I.greet) line(I.greet, W / 2, H * 0.055, W * 0.036, 600, ink, W * 0.38);
+    ring(c, W / 2, H * 0.305, pw / 2, ph / 2, W, I.circle, print); photoBox(c, W / 2, H * 0.305, pw, ph, I.circle, ink, W * 0.01);
+    glass(W * 0.05, H * 0.535, W * 0.9, H * 0.255, W * 0.04);
+    line('আসন্ন স্থানীয় সরকার নির্বাচনে', W / 2, H * 0.558, W * 0.032, 600, soft);
+    c.font = `500 ${W * 0.03}px ${FONT}`; c.fillStyle = ink; c.textAlign = 'center';
+    wrap(c, area + '-এর সর্বস্তরের জনগণের দোয়া, সমর্থন ও মূল্যবান ভোট প্রত্যাশী—', W * 0.8).slice(0, 2).forEach((l, i) => c.fillText(l, W / 2, H * 0.589 + i * H * 0.026));
+    nameDraw(H * 0.662, +v('nameSize') / 90 * W * 0.075);
+    const pbase = I.pos.replace(/\s*পদপ্রার্থী\s*$/, ''), pt = /আসনের$/.test(pbase) ? I.pos : 'পদপ্রার্থী: ' + pbase; pill(c, pt, W / 2, H * 0.733, fit(c, pt, 600, W * 0.036, W * 0.8), '#ffd54a', null, '#14301f');
+    line(I.credit || ('প্রচারে: ' + area + ' সর্বস্তরের জনগণ।'), W * 0.37, H * 0.772, W * 0.028, 500, soft, W * 0.58);
+    if (I.slogan) {
+      glass(W * 0.045, H * 0.8, W * 0.58, H * 0.103, W * 0.035);
+      let fs = W * 0.044, L; do { c.font = `600 ${fs}px ${FONT}`; L = wrap(c, '“' + I.slogan + '”', W * 0.52); } while (L.length > 2 && (fs -= W * 0.002) > W * 0.028);
+      c.fillStyle = ink; c.textAlign = 'center'; const lh = fs * 1.3, y0 = H * 0.8515 - (L.length - 1) * lh / 2; L.forEach((l, k) => c.fillText(l, W * 0.335, y0 + k * lh));
+    }
+    badge(W * 0.775, H * 0.862, W * 0.11);
+    const cta = 'ভোট দিন: ' + sName + ' প্রতীকে'; pill(c, cta, W * 0.335, H * 0.935, fit(c, cta, 600, W * 0.04, W * 0.5), '#ffd54a', null, '#3a2a00');
+  } else {
+    const head = 'সেবা, সততা ও আধুনিক এলাকার প্রত্যয়ে';
+    c.font = `700 ${fit(c, head, 700, W * 0.05, W * 0.86)}px ${FONT}`; c.fillStyle = print ? '#000' : '#ffe066'; c.textAlign = 'center';
+    if (!print) { c.shadowColor = 'rgba(0,0,0,.4)'; c.shadowBlur = W * 0.01; } c.fillText(head, W / 2, H * 0.105); c.shadowColor = 'transparent'; c.shadowBlur = 0;
+    const pr = W * 0.15, pcx = W * 0.26, cy = H * 0.3, php = I.circle ? pr : pr * 1.12;
+    ring(c, pcx, cy, pr, php, W, I.circle, print); photoBox(c, pcx, cy, pr * 2, php * 2, I.circle, ink, W * 0.008);
+    badge(W * 0.74, cy, W * 0.12);
+    glass(W * 0.1, H * 0.448, W * 0.8, H * 0.137, W * 0.04);
+    nameDraw(H * 0.478, +v('nameSize') / 90 * W * 0.066);
+    line(I.union, W / 2, H * 0.512, W * 0.03, 500, ink);
+    pill(c, I.pos, W / 2, H * 0.553, fit(c, I.pos, 600, W * 0.034, W * 0.72), print ? null : '#ffd54a', print ? '#000' : null, print ? '#000' : '#14301f');
+    const rb = sName + ' মার্কায় ভোট দিন!', ry = H * 0.622, rh = W * 0.08;
+    rr(c, W * 0.1, ry - rh / 2, W * 0.8, rh, rh / 2);
+    if (print) { c.fillStyle = '#fff'; c.fill(); c.lineWidth = W * 0.006; c.strokeStyle = '#000'; c.stroke(); } else { const g = c.createLinearGradient(0, ry - rh / 2, 0, ry + rh / 2); g.addColorStop(0, '#fff0a8'); g.addColorStop(0.5, '#ffd54a'); g.addColorStop(1, '#e0a100'); c.fillStyle = g; c.fill(); }
+    line(rb, W / 2, ry + W * 0.003, W * 0.05, 700, print ? '#000' : '#3a2a00', W * 0.72);
+    const pb = print ? 0.86 : 0.88; glass(W * 0.06, H * 0.662, W * 0.88, H * (pb - 0.662), W * 0.04);
+    line('আমাদের প্রধান অঙ্গীকার:', W / 2, H * 0.685, W * 0.04, 700, print ? '#000' : '#ffd54a');
+    const items = v('promises').split('\n').map(t => t.trim()).filter(Boolean).slice(0, 6), avail = H * (pb - 0.715) - W * 0.01;
+    let fs = W * 0.034, rows;
+    do { c.font = `500 ${fs}px ${FONT}`; rows = items.map(t => wrap(c, t, W * 0.74)); } while (rows.reduce((a, r) => a + r.length, 0) * fs * 1.32 + (items.length - 1) * fs * 0.35 > avail && (fs -= W * 0.001) > W * 0.02);
+    let y = H * 0.715 + fs * 0.7; c.textAlign = 'left';
+    rows.forEach(r => { c.beginPath(); c.arc(W * 0.105, y, W * 0.009, 0, 7); c.fillStyle = print ? '#000' : '#ffd54a'; c.fill(); c.fillStyle = ink; r.forEach((l, k) => c.fillText(l, W * 0.13, y + k * fs * 1.32)); y += r.length * fs * 1.32 + fs * 0.35; });
+    if (I.credit) line(I.credit, W / 2, H * (print ? 0.885 : 0.905), W * 0.03, 500, soft);
+    const dt = 'আসন্ন নির্বাচন — তারিখ: ' + bnDate(v('elecDate')); pill(c, dt, W / 2, H * (print ? 0.915 : 0.94), fit(c, dt, 600, W * 0.036, W * 0.78), print ? null : '#ffd54a', print ? '#000' : null, print ? '#000' : '#3a2a00');
+  }
+  if (print) { c.textAlign = 'center'; c.fillStyle = '#000'; c.font = `${fit(c, footer, 400, W * 0.024, W * 0.9)}px ${FONT}`; c.fillText(footer, W / 2, H * 0.96); }
+}
 function info() {
   const pos = v('pos') === 'custom' ? v('posCustom') : v('pos');
-  const slogan = v('slogan') === 'custom' ? v('sloganCustom') : v('slogan');
+  const slogan = subst(v('slogan') === 'custom' ? v('sloganCustom') : v('slogan'));
   return { name: v('name') || 'প্রার্থীর নাম', pos, union: v('union'), greet: v('greet'), slogan,
     credit: v('credit') ? (v('credit') + ' ' + v('creditText')).trim() : '', circle: $('#circle').checked };
 }
@@ -291,16 +369,19 @@ function render() {
   const c = cv.getContext('2d'), print = kind !== 'poster', I = info();
   const ink = print ? '#000' : '#fff', nameCol = print ? '#000' : v('nameColor');
   const U = Math.min(W, H);
+  const lay = kind === 'banner' ? 'std' : (v('layout') || 'std'), alt = lay === 'pro' || (lay === 'emo' && !print);
   if (print) { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); }
   else { const t = THEMES[v('theme')] || THEMES.green, g = c.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, t[0]); g.addColorStop(1, t[1]); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   scene(c, W, H, kind, print, v('bg'));
   decor(c, W, H, kind, print);
-  panel(c, W, H, kind, print, !!I.slogan);
+  if (!alt) panel(c, W, H, kind, print, !!I.slogan);
+  else if (print) { c.fillStyle = 'rgba(255,255,255,.93)'; c.fillRect(0, H * 0.945, W, H); }
   border(c, W, H, print);
   const press = v('press') || 'মুদ্রণালয়ের নাম', addr = v('pressAddr') || 'ঠিকানা';
   const footer = `মুদ্রণ: ${press}, ${addr} | ছাপার তারিখ: ${v('pressDate')}`;
 
-  if (kind === 'banner') {
+  if (alt) altLayout(c, W, H, print, I, lay, footer);
+  else if (kind === 'banner') {
     const pr = H * 0.31, pcx = pr + H * 0.1, sr = H * 0.26, scx = W - sr - H * 0.08, tx = (pcx + pr + scx - sr) / 2, tw = scx - sr - pcx - pr - H * 0.1;
     ring(c, pcx, H * 0.48, pr, I.circle ? pr : pr * 1.15, H, I.circle, print);
     photoBox(c, pcx, H * 0.48, pr * 2, I.circle ? pr * 2 : pr * 2.3, I.circle, '#000', H * 0.012);
@@ -356,7 +437,7 @@ function render() {
 function renderSlips() {
   const lines = v('slipText').split('\n').map(s => s.trim()).filter(Boolean);
   const promo = $('#slipPromo').checked, I = info(), custom = v('sym') === 'custom' && S.symImg;
-  const sym = custom ? `<img alt="" src="${S.symImg.src}">` : esc((P.symbols[+v('sym')] || { e: '' }).e);
+  const sym = custom ? `<img alt="" src="${S.symImg.src}">` : (() => { const cs = symList()[+v('sym')] || { e: '', n: '' }; return cs.e ? esc(cs.e) : `<small>${esc(cs.n)}</small>`; })();
   const slips = lines.map(l => {
     const [n, no, ctr, booth] = l.split(/[,，]/).map(s => s.trim());
     return `<div class="cell"><div class="vs"><div class="vh"><i>✦</i>ভোটার নম্বর স্লিপ<i>✦</i></div><div class="vb"><div class="vn">${esc(n)}</div><div class="vno"><span>ভোটার নং</span><b>${esc(no)}</b></div><div class="kv"><span>কেন্দ্র</span>${esc(ctr)}</div><div class="kv"><span>বুথ</span>${esc(booth)}</div></div>${promo ? `<div class="vp"><div class="sy">${sym}</div><div><b>${esc(I.name)}</b><br>${esc(I.pos)}<br>ভোট দিন: ${esc(symLabel())} প্রতীকে</div></div>` : ''}</div></div>`;
@@ -470,7 +551,7 @@ function initLanding() {
 }
 
 /* ---------- init ---------- */
-function refresh() { syncUI(); save(); render(); renderSlips(); }
+function refresh() { updateCaption(); const pk = POSKEY(); if (pk !== S.pk) { S.pk = pk; if (v('sym') !== 'custom') $('#sym').value = '0'; fillSlogans(); fillGallery(); } syncUI(); save(); render(); renderSlips(); }
 async function init() {
   try { const r = await fetch('/api/presets'); if (r.ok) P = Object.assign(P, await r.json()); } catch (e) {}
   fillPresets(); load(); loadExp(); syncUI();
@@ -504,7 +585,9 @@ async function init() {
   $('#eCsv').onclick = csv;
   $('#eReset').onclick = () => { if (confirm('সব খরচের তথ্য মুছে ফেলবেন?')) { EXP = []; saveExp(); renderExp(); } };
 
-  bindDrag(); renderExp(); renderSlips(); render(); initLanding();
+  $('#capSel').addEventListener('change', updateCaption);
+  $('#capCopy').onclick = () => { const t = $('#capText').value; const ok = () => toast('ক্যাপশন কপি হয়েছে — ফেসবুকে পেস্ট করুন।'); const fb = () => { $('#capText').select(); document.execCommand('copy'); ok(); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb(); };
+  updateCaption(); bindDrag(); renderExp(); renderSlips(); render(); initLanding();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { render(); drawHero(); });
 }
 init();
