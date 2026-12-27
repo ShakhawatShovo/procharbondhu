@@ -92,12 +92,24 @@
       </label>
       <label class="hide" id="posCustomWrap">পদের নাম<input id="posCustom" placeholder="পদের নাম লিখুন"></label>
       <label>ইউনিয়ন / ওয়ার্ড<input id="union" value="১নং সদর ইউনিয়ন, ওয়ার্ড ৩"></label>
-      <label>উপরের শুভেচ্ছা (ঐচ্ছিক)<input id="greet" placeholder="যেমন: আসসালামু আলাইকুম"></label>
+      <label>উপরের শুভেচ্ছা (ঐচ্ছিক)<input id="greet" list="greetList" placeholder="যেমন: আসসালামু আলাইকুম"><datalist id="greetList"><option value="বিসমিল্লাহির রাহমানির রাহিম"><option value="আসসালামু আলাইকুম"><option value="সর্বস্তরের জনগণের দোয়া ও সমর্থন প্রত্যাশী"></datalist></label>
 
       <label>স্লোগান
         <select id="slogan"></select>
       </label>
       <label class="hide" id="sloganCustomWrap">নিজের স্লোগান<input id="sloganCustom" placeholder="স্লোগান লিখুন"></label>
+
+      <label>পোস্টারের ধরন
+        <select id="layout">
+          <option value="std">স্ট্যান্ডার্ড (ছবি, নাম, স্লোগান)</option>
+          <option value="emo">আবেগঘন (দোয়া ও সমর্থন প্রত্যাশী) — শুধু ডিজিটাল পোস্টার</option>
+          <option value="pro">প্রতিশ্রুতিভিত্তিক (অঙ্গীকারের তালিকাসহ)</option>
+        </select>
+      </label>
+      <div id="proFields" class="hide">
+        <label>অঙ্গীকার (প্রতি লাইনে একটি, সর্বোচ্চ ৬টি)<textarea id="promises" rows="5"></textarea></label>
+        <label>নির্বাচনের তারিখ<input type="date" id="elecDate"></label>
+      </div>
 
       <div class="row">
         <label>সমর্থক ক্রেডিট
@@ -155,6 +167,12 @@
       <h2>রঙিন সোশ্যাল মিডিয়া পোস্টার</h2>
       <p>১০৮০×১৩৫০ পিক্সেল (৪:৫), ফেসবুক ও হোয়াটসঅ্যাপের জন্য। তথ্য বদলাতে "প্রার্থীর তথ্য" ট্যাবে যান।</p>
       <ul class="rem" id="rem-poster"></ul>
+      <h3>ফেসবুক ক্যাপশন</h3>
+      <label>নমুনা
+        <select id="capSel"><option value="0">আপনার সমর্থনই আমার শক্তি…</option><option value="1">একটি সৎ সিদ্ধান্ত, একটি সুন্দর আগামী…</option></select>
+      </label>
+      <textarea id="capText" rows="4" readonly></textarea>
+      <div class="actions"><button id="capCopy">কপি করুন</button></div>
     </section>
 
     <!-- ৩. প্রিন্ট -->
