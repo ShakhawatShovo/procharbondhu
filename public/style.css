@@ -171,3 +171,6 @@ button.big{position:relative;overflow:hidden}
 .vs::after{font-size:46pt;right:2mm;bottom:7mm;color:rgba(201,151,0,.13)}
 @media (prefers-reduced-motion:reduce){.btn::after,button.big::after{animation:none}button,.feats article,.tabs button{transition:none}}
 @media print{.vs{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.5px #c99700}}
+
+.gallery{max-height:340px;overflow:auto;padding:2px}
+.vp .sy small{font-size:6.5pt;line-height:1.15;text-align:center;font-weight:700;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif}
